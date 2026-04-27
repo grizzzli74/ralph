@@ -2,10 +2,18 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.local/agent-tasks.schema.json",
   "title": "AgentTasks",
+  "description": "Корневой документ бэклога пакета. Каждый элемент массива tasks соответствует ровно одному из двух контрактов: (1) целевая модель задачи PRD §5.2 — числовой priority 1–100, dependsOn, acceptanceCriteria, completedAt, notes и т.д.; (2) переходный формат пакета (category, строковый priority, dependencies, acceptance_criteria, test_steps, статус pending). Файл может содержать только задачи одного варианта; см. doc/agent-prompt-kit.md и PRD §5.2.",
   "type": "object",
   "required": ["tasks"],
   "additionalProperties": true,
   "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "description": "Опциональная метка версии файла бэклога (PRD §5.3)."
+    },
+    "package_slug": {
+      "type": "string"
+    },
     "agent_instructions": {
       "type": "object",
       "additionalProperties": true,
@@ -42,7 +50,12 @@
     },
     "tasks": {
       "type": "array",
-      "items": { "$ref": "#/$defs/task" }
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/taskTransitional" },
+          { "$ref": "#/$defs/taskV1" }
+        ]
+      }
     }
   },
   "$defs": {
@@ -56,7 +69,9 @@
         "security"
       ]
     },
-    "task": {
+    "taskTransitional": {
+      "title": "TaskTransitional",
+      "description": "Переходный формат пакета: snake_case, строковый priority, dependencies, статус pending.",
       "type": "object",
       "required": [
         "id",
@@ -97,6 +112,74 @@
         "status": {
           "type": "string",
           "enum": ["pending", "in_progress", "done", "cancelled"]
+        },
+        "completedAt": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "format": "date-time" }
+          ]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "taskV1": {
+      "title": "TaskV1",
+      "description": "Целевая модель одной задачи PRD §5.2: camelCase, integer priority, dependsOn.",
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "description",
+        "acceptanceCriteria",
+        "priority",
+        "dependsOn",
+        "status",
+        "completedAt",
+        "notes"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TASK-[0-9]{3}$"
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "acceptanceCriteria": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            }
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^TASK-[0-9]{3}$" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "done", "cancelled"]
+        },
+        "completedAt": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "format": "date-time" }
+          ]
+        },
+        "notes": { "type": "string" },
+        "epic": { "type": "string" },
+        "test_steps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
         }
       }
     }
