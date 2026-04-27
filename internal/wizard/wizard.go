@@ -84,7 +84,7 @@ func Run(projectRoot, kitFlag string) error {
 	form := huh.NewForm(
 		huh.NewGroup(
 			huh.NewNote().Title("Ralph").Description(
-				"Ответьте на вопросы: это шаг init — конфиг, контекст для агента и готовые промпты в рабочей зоне. Kit в проекте не нужен — набор встроен в программу. Дальше в Cursor тот же логический порядок, что в документации agent-prompt-kit: после init — 00-session-router → 01 (PRD) → 02 (задачи) → 03 (одна задача); опционально 04. Полные пути @… не дублируем здесь — см. корневой README репозитория ralph (раздел «Единый маршрут») и doc/agent-prompt-kit.md.",
+				"Ответьте на вопросы: это шаг init — конфиг, контекст для агента и готовые промпты в рабочей зоне. Kit в проекте не нужен — набор встроен в программу. Дальше в Cursor тот же логический порядок, что в документации agent-prompt-kit: после init — 00-session-router → 01 (PRD) → 02 (задачи) → 03 (одна задача); опционально 04. Полные пути @… не дублируем здесь — см. корневой README репозитория ralph (раздел «Единый маршрут») и doc/agent-prompt-kit.md. Прервать без записи файлов init можно до конца мастера (например Ctrl+C на этом экране) — см. раздел «UX консольного мастера ralph» в doc/agent-prompt-kit.md.",
 			),
 			huh.NewInput().Title("Корень проекта").Description("Куда писать конфиг, .cursor/rules и рабочую зону агента").
 				Value(&a.ProjectRoot).Validate(func(s string) error {
