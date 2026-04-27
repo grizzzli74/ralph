@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1",
+  "package_slug": "example-multi-file",
+  "tasks": [
+    {
+      "id": "TASK-903",
+      "title": "Экран списка",
+      "description": "UI списка сущностей; зависит от готового контракта платформы (перекрёстный dependsOn).",
+      "acceptanceCriteria": ["Макет или статический экран без бэкенда допускается в учебном примере"],
+      "priority": 72,
+      "dependsOn": ["TASK-901"],
+      "status": "todo",
+      "completedAt": null,
+      "notes": "",
+      "epic": "ui"
+    },
+    {
+      "id": "TASK-904",
+      "title": "Интеграция формы",
+      "description": "Форма создания записи: UI + данные из слоя TASK-902.",
+      "acceptanceCriteria": ["Цепочка TASK-903 и TASK-902 выполнена перед стартом в реальном проекте"],
+      "priority": 40,
+      "dependsOn": ["TASK-903", "TASK-902"],
+      "status": "todo",
+      "completedAt": null,
+      "notes": "",
+      "epic": "ui"
+    }
+  ]
+}

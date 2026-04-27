@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1",
+  "package_slug": "example-multi-file",
+  "tasks": [
+    {
+      "id": "TASK-901",
+      "title": "Базовая схема API",
+      "description": "Описать контракт REST для доменной сущности (заглушка примера).",
+      "acceptanceCriteria": [
+        "OpenAPI-черновик в репозитории-потребителе",
+        "Нет циклов в dependsOn относительно второго JSON-файла"
+      ],
+      "priority": 85,
+      "dependsOn": [],
+      "status": "todo",
+      "completedAt": null,
+      "notes": "",
+      "epic": "platform"
+    },
+    {
+      "id": "TASK-902",
+      "title": "Реализация хранилища",
+      "description": "In-memory или файловый адаптер под контракт TASK-901 (пример зависимости внутри файла).",
+      "acceptanceCriteria": ["Реализация соответствует контракту TASK-901"],
+      "priority": 55,
+      "dependsOn": ["TASK-901"],
+      "status": "todo",
+      "completedAt": null,
+      "notes": "",
+      "epic": "platform"
+    }
+  ]
+}
