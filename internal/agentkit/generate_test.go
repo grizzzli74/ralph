@@ -87,6 +87,10 @@ func TestGenerateSmoke(t *testing.T) {
 	if _, err := os.Stat(prof); err != nil {
 		t.Fatal(err)
 	}
+	pkgDir := filepath.Join(repo, ".agent-work", "packages", "app")
+	if st, err := os.Stat(pkgDir); err != nil || !st.IsDir() {
+		t.Fatalf("ожидался каталог пакета %s: %v", pkgDir, err)
+	}
 	if _, err := os.Stat(filepath.Join(repo, ".agent-work", "bundled-promts-kit")); err == nil {
 		t.Fatal("не ожидается каталог bundled-promts-kit")
 	}

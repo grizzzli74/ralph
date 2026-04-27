@@ -87,6 +87,11 @@ func Generate(repoRoot string, kit fs.FS, cfg *Config, packageSlug string, opts 
 		return nil, fmt.Errorf("рабочая зона: %w", err)
 	}
 
+	packageDir := filepath.Join(agentDir, "packages", packageSlug)
+	if err := os.MkdirAll(packageDir, 0o755); err != nil {
+		return nil, fmt.Errorf("каталог пакета %s: %w", packageDir, err)
+	}
+
 	if err := writeStackProfile(repoRoot, kit, agent); err != nil {
 		return nil, err
 	}

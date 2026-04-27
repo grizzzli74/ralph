@@ -28,6 +28,15 @@
 - **`STACK_PROFILE_PATH`** = `{AGENT}/stack-profile.md` (один слэш между частями).
 - **`PROFILE_PATH`** для workspace-правила — то же значение, что и **`STACK_PROFILE_PATH`** (как в подстановках шаблона `_workspace.template.mdc`).
 
+## Каталог пакета (`PACKAGE_ROOT`)
+
+После вычисления **`PACKAGE_ROOT`** = `{AGENT}/packages/{PACKAGE_SLUG}/`:
+
+1. Создай этот каталог (**`MkdirAll`** / эквивалент), если его ещё нет.
+2. **Не** удаляй и **не** перезаписывай существующие **`PRD.md`**, **`progress.md`**, **`tasks.json`**, **`tasks-*.json`** — только обеспечь наличие каталога для дальнейших шагов **01**/**02**/**03** и multi-file бэклога. Повторный init безопасен для уже заполненного пакета.
+
+То же делает бинарник **`ralph`** при генерации (**`internal/agentkit.Generate`**).
+
 ## Файл `stack-profile.md` в рабочей зоне
 
 Каталога **`profiles/`** в kit **нет**: универсальный текст лежит в **`{KIT_ROOT}/default-stack-profile.md`**.
