@@ -84,7 +84,7 @@ func Run(projectRoot, kitFlag string) error {
 	form := huh.NewForm(
 		huh.NewGroup(
 			huh.NewNote().Title("Ralph").Description(
-				"Ответьте на вопросы: будет создан конфиг, контекст для агента и готовые промпты (PRD → задачи → одна задача). Папка kit в проекте не нужна — набор встроен в программу.",
+				"Ответьте на вопросы: это шаг init — конфиг, контекст для агента и готовые промпты в рабочей зоне. Kit в проекте не нужен — набор встроен в программу. Дальше в Cursor тот же логический порядок, что в документации agent-prompt-kit: после init — 00-session-router → 01 (PRD) → 02 (задачи) → 03 (одна задача); опционально 04. Полные пути @… не дублируем здесь — см. корневой README репозитория ralph (раздел «Единый маршрут») и doc/agent-prompt-kit.md.",
 			),
 			huh.NewInput().Title("Корень проекта").Description("Куда писать конфиг, .cursor/rules и рабочую зону агента").
 				Value(&a.ProjectRoot).Validate(func(s string) error {
@@ -317,6 +317,6 @@ func writeWizardContext(repoRoot, agentDir string, a Answers) error {
 	}
 	fmt.Fprintf(&b, "- **Промпт исследования rules (04):** %v\n", a.IncludeResearch)
 	fmt.Fprintf(&b, "- **Добавить рабочую зону агента в .gitignore:** %v\n", a.GitignoreAgentWorkDir)
-	fmt.Fprintf(&b, "\n---\n\n**Дальше:** промпты `00`–`04` в `%s/generated-prompts/` (`00` — фича/баг к плану; `01`–`04` — PRD, задачи, одна задача, опционально research).\n", agentDir)
+	fmt.Fprintf(&b, "\n---\n\n**Дальше** (тот же порядок, что в README ralph «Единый маршрут» и в `doc/agent-prompt-kit.md`): этот запуск завершил **init**. В Cursor по промптам из `%s/generated-prompts/`: **00** (фича/баг к плану) → **01** (PRD) → **02** (JSON задач) → **03** (одна задача); при генерации **04** — опционально research. Подробные пути `@…` — в README и `doc/agent-prompt-kit.md`, не здесь.\n", agentDir)
 	return os.WriteFile(p, []byte(b.String()), 0o644)
 }

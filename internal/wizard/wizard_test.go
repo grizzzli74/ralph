@@ -45,4 +45,7 @@ func TestWriteWizardContextIncludesDescription(t *testing.T) {
 	if !strings.Contains(s, "## Параметры мастера") {
 		t.Fatalf("ожидалась секция параметров, получено:\n%s", s)
 	}
+	if !strings.Contains(s, "00") || !strings.Contains(s, "01") || !strings.Contains(s, "Единый маршрут") {
+		t.Fatalf("ожидалось упоминание шагов 00/01 и отсылки к README (единый маршрут), получено:\n%s", s)
+	}
 }

@@ -21,6 +21,8 @@ func printHelp() {
 	fmt.Fprintln(w, "  ralph -d\tбыстрый init без вопросов (корень — текущая папка; опционально -p <dir>)")
 	fmt.Fprintln(w, "  ralph -c\tудалить сгенерированное и agent-prompt-kit.config.json; всю рабочую зону — только если packages/ пуста")
 	fmt.Fprintln(w)
+	fmt.Fprintln(w, "После init цепочка промптов в Cursor (00→01→02→03, опц. 04) — в README репозитория ralph, раздел «Единый маршрут», и в doc/agent-prompt-kit.md.")
+	fmt.Fprintln(w)
 	fmt.Fprintln(w, "Флаги:")
 	fmt.Fprintln(w, "  -p, -project path\tкорень проекта (по умолчанию — текущая директория)")
 	fmt.Fprintln(w, "  -k, -kit path\tвнешний kit (prompts/, default-stack-profile.md, …); иначе встроенный")
