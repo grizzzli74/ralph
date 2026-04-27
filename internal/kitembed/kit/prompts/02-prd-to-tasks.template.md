@@ -118,9 +118,9 @@
 {
   "agent_instructions": {
     "before_start": [
-      "Прочитай все файлы `tasks-*.json` в каталоге пакета и git log --oneline -20",
-      "Выбери ОДНУ задачу со статусом todo и максимальным числовым priority среди задач с выполненными dependsOn",
-      "Проверь, что все элементы dependsOn этой задачи имеют status done"
+      "Прочитай все файлы бэклога пакета: `tasks-*.json` по маске и при договорённости переходный `tasks.json`; git log --oneline -20",
+      "Выбери ОДНУ задачу по правилам шага 03 из `doc/agent-prompt-kit.md` (зависимости → done, не done/cancelled; максимум priority; см. переходные `pending` и нечисловой priority в том же разделе)",
+      "Проверь, что все элементы dependsOn (или эквивалент) этой задачи имеют status done"
     ],
     "during_work": [
       "Работай только над выбранной задачей",
@@ -174,4 +174,4 @@
 
 ## Следующий шаг
 
-Запуск **`{{AGENT_WORK_DIR}}/generated-prompts/03-execute-single-task.md`** в отдельном чате на каждую задачу — с тем же **`{{PACKAGE_ROOT}}`**, **`{{STACK_ID}}`** и **`{{STACK_PROFILE_PATH}}`**; агент на шаге **03** читает **все** `tasks-*.json` по согласованной маске.
+Запуск **`{{AGENT_WORK_DIR}}/generated-prompts/03-execute-single-task.md`** в отдельном чате на каждую задачу — с тем же **`{{PACKAGE_ROOT}}`**, **`{{STACK_ID}}`** и **`{{STACK_PROFILE_PATH}}`**; агент на шаге **03** читает **все** `tasks-*.json` по маске **и при договорённости** переходный **`tasks.json`** (как в **`doc/agent-prompt-kit.md`** и промпте **03**).
