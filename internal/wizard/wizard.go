@@ -84,7 +84,7 @@ func Run(projectRoot, kitFlag string) error {
 	form := huh.NewForm(
 		huh.NewGroup(
 			huh.NewNote().Title("Ralph").Description(
-				"Ответьте на вопросы: это шаг init — конфиг, контекст для агента и готовые промпты в рабочей зоне. Kit в проекте не нужен — набор встроен в программу. Дальше в Cursor тот же логический порядок, что в документации agent-prompt-kit: после init — 00-session-router → 01 (PRD) → 02 (задачи) → 03 (одна задача); опционально 04. Полные пути @… не дублируем здесь — см. корневой README репозитория ralph (раздел «Единый маршрут») и doc/agent-prompt-kit.md. Прервать без записи файлов init можно до конца мастера (например Ctrl+C на этом экране) — см. раздел «UX консольного мастера ralph» в doc/agent-prompt-kit.md.",
+				"Ответьте на вопросы: это шаг init — конфиг, контекст для агента и готовые промпты в рабочей зоне (kit встроен в бинарь). Полный маршрут после init, пути к `@…` в Cursor и безопасный выход до записи файлов — в корневом README (раздел «Единый маршрут») и в doc/agent-prompt-kit.md (в т.ч. «UX консольного мастера ralph»).",
 			),
 			huh.NewInput().Title("Корень проекта").Description("Куда писать конфиг, .cursor/rules и рабочую зону агента").
 				Value(&a.ProjectRoot).Validate(func(s string) error {
@@ -134,12 +134,12 @@ func Run(projectRoot, kitFlag string) error {
 		),
 		huh.NewGroup(
 			huh.NewConfirm().Title("Добавить рабочую зону агента в .gitignore?").
-				Description("Промпты — в «рабочая зона/generated-prompts/»; в git игнорируется вся папка рабочей зоны (промпты, packages, stack-profile, wizard-context и т.д.). Файл .gitignore создаётся при необходимости.").
+				Description("Обычно всю рабочую зону не коммитят; что внутри каталога — см. README и doc/agent-prompt-kit.md. Запись в .gitignore — при необходимости.").
 				Value(&a.GitignoreAgentWorkDir).Affirmative("Да").Negative("Нет"),
 		),
 		huh.NewGroup(
 			huh.NewConfirm().Title("Добавить промпт «поиск rules в интернете»?").
-				Description("Генерируется 04-research-rules.md: агент сам ищет публичные рекомендации, когда вы его запустите.").
+				Description("Генерируется 04-research-rules.md; сценарий использования — в README и doc/agent-prompt-kit.md.").
 				Value(&a.IncludeResearch).Affirmative("Да").Negative("Нет"),
 			huh.NewInput().Title("Загрузить правила по HTTPS URL (необязательно)").Value(&a.RulesURL).
 				Description("Сырой текст или markdown сохранится в .cursor/rules/fetched-remote-rules.mdc"),
@@ -317,6 +317,6 @@ func writeWizardContext(repoRoot, agentDir string, a Answers) error {
 	}
 	fmt.Fprintf(&b, "- **Промпт исследования rules (04):** %v\n", a.IncludeResearch)
 	fmt.Fprintf(&b, "- **Добавить рабочую зону агента в .gitignore:** %v\n", a.GitignoreAgentWorkDir)
-	fmt.Fprintf(&b, "\n---\n\n**Дальше** (тот же порядок, что в README ralph «Единый маршрут» и в `doc/agent-prompt-kit.md`): этот запуск завершил **init**. В Cursor по промптам из `%s/generated-prompts/`: **00** (фича/баг к плану) → **01** (PRD) → **02** (JSON задач) → **03** (одна задача); при генерации **04** — опционально research. Подробные пути `@…` — в README и `doc/agent-prompt-kit.md`, не здесь.\n", agentDir)
+	fmt.Fprintf(&b, "\n---\n\n**Дальше:** этот запуск завершил **init**; промпты лежат в `%s/generated-prompts/`. Порядок шагов в Cursor (**00** → **01** → **02** → **03**, при необходимости **04**) и пути `@…` — в README репозитория («Единый маршрут») и в `doc/agent-prompt-kit.md`.\n", agentDir)
 	return os.WriteFile(p, []byte(b.String()), 0o644)
 }
