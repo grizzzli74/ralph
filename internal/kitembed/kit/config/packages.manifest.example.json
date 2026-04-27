@@ -1,0 +1,16 @@
+{
+  "$comment": "Скопируйте в корень репозитория как agent-packages.json (или другое имя) и закоммитьте — это не секреты, а карта пакетов для агента и для вас. slug — граница планирования (часто по дорожке: ui, platform), code_roots — где в репо лежит код этой дорожки.",
+  "agent_work_dir": ".agent-work",
+  "packages": [
+    {
+      "slug": "ui",
+      "stack_id": "vue",
+      "code_roots": ["apps/web", "packages/design-tokens"]
+    },
+    {
+      "slug": "platform",
+      "stack_id": "golang",
+      "code_roots": ["services/core", "deploy/terraform"]
+    }
+  ]
+}

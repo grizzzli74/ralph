@@ -1,0 +1,23 @@
+{
+    "$schema": "config/agent-prompt-kit.schema.json",
+    "version": 1,
+    "agent_work_dir": ".agent-work",
+    "default_package": "app",
+    "packages": {
+        "app": {
+            "stack_id": "laravel"
+        },
+        "api": {
+            "stack_id": "laravel"
+        },
+        "web": {
+            "stack_id": "vue"
+        },
+        "mobile": {
+            "stack_id": "flutter"
+        },
+        "worker": {
+            "stack_id": "golang"
+        }
+    }
+}

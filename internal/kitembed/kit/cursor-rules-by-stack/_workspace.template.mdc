@@ -1,0 +1,13 @@
+---
+description: Agent prompt kit (ralph) — активный пакет, пути к сгенерированным промптам и артефактам планирования
+alwaysApply: true
+---
+
+# Agent kit (workspace)
+
+- **Профиль стека (копия при генерации):** `{{PROFILE_PATH}}` — не править вручную; обновление через **ralph** или init kit.
+- **Рабочая зона:** `{{AGENT}}/` (игнорируется git).
+- **Текущий пакет после init:** slug `{{PACKAGE_SLUG}}`, артефакты планирования — в `{{PACKAGE_ROOT}}/` (`PRD.md`, `tasks.json`, `progress.md`).
+- **Готовые промпты:** используй файлы из `{{AGENT}}/generated-prompts/` (в чат — содержимое или `@`-ссылки). Не подставляй в чат исходники **`prompts/*.template.md`** с плейсхолдерами `{{...}}`.
+- **Фича/баг к плану:** промпт **`{{AGENT}}/generated-prompts/00-session-router.md`** (после init / ralph; в чат через **`@`**).
+- После смены пакета или правки `agent-prompt-kit.config.json` снова запусти **ralph** из корня репозитория (или сценарий `init-from-config.md`, если полный kit лежит в проекте).

@@ -1,0 +1,10 @@
+{
+    "version": 1,
+    "agent_work_dir": ".agent-work",
+    "default_package": "app",
+    "packages": {
+        "app": {
+            "stack_id": "generic"
+        }
+    }
+}

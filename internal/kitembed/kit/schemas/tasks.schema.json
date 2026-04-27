@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/agent-tasks.schema.json",
+  "title": "AgentTasks",
+  "type": "object",
+  "required": ["tasks"],
+  "additionalProperties": true,
+  "properties": {
+    "agent_instructions": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "before_start": { "type": "array", "items": { "type": "string" } },
+        "during_work": { "type": "array", "items": { "type": "string" } },
+        "before_finish": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "execution_strategy": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "focus": { "type": "string" },
+        "category_focus": {
+          "$ref": "#/$defs/taskCategory"
+        },
+        "category_order": {
+          "type": "array",
+          "description": "Порядок волн по полю category у задач при выборе следующей работы",
+          "items": { "$ref": "#/$defs/taskCategory" },
+          "minItems": 1
+        },
+        "recommended_next_task": { "type": "string" },
+        "recommended_queue": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^TASK-[0-9]{3}$" }
+        },
+        "critical_path": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^TASK-[0-9]{3}$" }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    }
+  },
+  "$defs": {
+    "taskCategory": {
+      "type": "string",
+      "enum": [
+        "functional",
+        "ui",
+        "integration",
+        "infrastructure",
+        "security"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "priority",
+        "description",
+        "acceptance_criteria",
+        "test_steps",
+        "dependencies",
+        "status"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^TASK-[0-9]{3}$"
+        },
+        "category": { "$ref": "#/$defs/taskCategory" },
+        "priority": {
+          "type": "string",
+          "enum": ["critical", "high", "medium", "low"]
+        },
+        "description": { "type": "string", "minLength": 1 },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "test_steps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^TASK-[0-9]{3}$" }
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "done", "cancelled"]
+        }
+      }
+    }
+  }
+}

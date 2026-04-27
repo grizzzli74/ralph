@@ -1,0 +1,20 @@
+---
+description: Контекст Vue / Vite для агента (agent-prompt-kit)
+alwaysApply: false
+---
+
+# Стек Vue (agent-kit)
+
+- Типичный layout: `src/`, `components/`, `views/` или file-based routing (`pages/`); Vite, Vitest, TypeScript.
+- **`stack-profile.md`** универсальный; команды фронта — ниже и в **`test_steps`**.
+
+## Команды перед завершением задачи
+
+- Линт: `npm run lint` / `pnpm lint` / `yarn lint` (как принято в проекте)
+- Тесты: `npm run test` с паттерном файла или `--run` для Vitest
+- Проверка типов: `npm run typecheck` при наличии скрипта
+
+## Границы одной задачи
+
+- Одна задача = один экран/флоу, один крупный компонент или слой (store/composable) с тестами при наличии практики
+- Не переписывать дизайн-систему целиком без отдельной задачи

@@ -1,0 +1,43 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go test / coverage
+*.test
+*.out
+coverage.*
+profile.cov
+
+# Build output (local)
+/bin/
+/dist/
+
+# Go workspace (local multi-module)
+go.work
+go.work.sum
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors (optional: remove if you commit IDE settings)
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Debug / logs
+*.log
+debug
+
+# ralph: рабочая зона агента (не коммитить)
+/.agent-work/

@@ -1,0 +1,20 @@
+---
+description: Контекст Flutter для агента (agent-prompt-kit)
+alwaysApply: false
+---
+
+# Стек Flutter (agent-kit)
+
+- Типичный layout: `lib/`, `test/` или `integration_test/`, `pubspec.yaml`.
+- **`stack-profile.md`** универсальный; команды Dart/Flutter — ниже и в **`test_steps`**.
+
+## Команды перед завершением задачи
+
+- Анализ: `dart analyze` или `flutter analyze`
+- Формат: `dart format .` (или по изменённым путям)
+- Тесты: `flutter test` с ключом к конкретному файлу при возможности
+
+## Границы одной задачи
+
+- Одна задача = один виджет/экран/сервис или небольшой рефакторинг с тестами
+- Не поднимать major-версии SDK/пакетов без отдельной задачи и регрессии

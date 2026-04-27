@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/agent-prompt-kit.config.schema.json",
+  "title": "AgentPromptKitConfig",
+  "type": "object",
+  "required": ["version", "agent_work_dir", "default_package", "packages"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer", "const": 1 },
+    "agent_work_dir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Корень рабочей зоны (в .gitignore), без хвостового слэша"
+    },
+    "default_package": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Slug пакета по умолчанию для init-from-config, если пользователь не указал другой"
+    },
+    "packages": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["stack_id"],
+        "additionalProperties": false,
+        "properties": {
+          "stack_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Ключ для cursor-rules-by-stack/<stack_id>.mdc в kit; stack-profile.md в проекте один универсальный"
+          }
+        }
+      }
+    }
+  }
+}

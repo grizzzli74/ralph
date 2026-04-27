@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Справочник стеков: id = stack_id в конфиге; правила Cursor — cursor-rules-by-stack/<id>.mdc",
+  "stacks": [
+    {
+      "id": "generic",
+      "notes": "Не только код: процессы, продукт, контент, смешанные кейсы"
+    },
+    {
+      "id": "golang",
+      "notes": "Go modules, internal/, cmd/"
+    },
+    {
+      "id": "laravel",
+      "notes": "PHP 8.x, Artisan, Pint, Pest/PHPUnit"
+    },
+    {
+      "id": "vue",
+      "notes": "Vue 3, Vite, Vitest, ESLint"
+    },
+    {
+      "id": "flutter",
+      "notes": "Dart 3, flutter test, analyze"
+    }
+  ]
+}
