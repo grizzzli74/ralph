@@ -16,7 +16,7 @@ CLI **`ralph`** (название в честь [Ральфа Виггама](ht
 | `{agent_work_dir}/generated-prompts/*.md` | Готовые промпты без плейсхолдеров `{{…}}`. |
 | `{agent_work_dir}/stack-profile.md` | Копия **`kit/default-stack-profile.md`** (универсальный текст, без каталога `profiles/`). |
 | `{agent_work_dir}/wizard-context.md` | Краткий контекст из мастера (при интерактивном запуске). |
-| `{agent_work_dir}/generated-prompts/00-session-router.md` | Промпт маршрутизации фичи/бага к PRD и `tasks.json` (раньше лежал в `.cursor/rules/agent-kit-session-router.mdc`; при **ralph** / init старый файл правила удаляется). |
+| `{agent_work_dir}/generated-prompts/00-session-router.md` | Промпт маршрутизации фичи/бага к PRD и бэклогу (`tasks-*.json`, при переходном режиме — `tasks.json`; раньше лежал в `.cursor/rules/agent-kit-session-router.mdc`; при **ralph** / init старый файл правила удаляется). |
 | `.cursor/rules/agent-kit-workspace.mdc` | Workspace-правило с подставленными путями. |
 | `.cursor/rules/agent-kit-stack-<stack_id>.mdc` | Правило стека, если есть шаблон в kit. |
 
@@ -58,7 +58,7 @@ internal/kitembed/      # встраивание шаблонов (embed) + ка
 
 ## Сценарии промптов и документация набора
 
-Подробно про PRD, монорепо, **категории задач** в `tasks.json`, `init-from-config` и порядок файлов — в **[agent-prompt-kit.md](agent-prompt-kit.md)**.
+Подробно про PRD, монорепо, **категории задач** в бэклоге (`tasks-*.json` / переходный `tasks.json`), `init-from-config` и порядок файлов — в **[agent-prompt-kit.md](agent-prompt-kit.md)**.
 
 ## Сборка под Linux, macOS, Windows
 
